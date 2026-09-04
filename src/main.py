@@ -13,7 +13,7 @@ def get_path_from_arguments(args) -> str:
     return args.path
 
 
-def main():
+def main(:
     path = get_path_from_arguments(sys.argv[1:])
     reader = TextDataReader()
     students = reader.read(path)
