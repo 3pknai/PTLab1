@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
-from src.main import get_path_from_arguments
 import pytest
+from JsonDataReader import JsonDataReader
+from TextDataReader import TextDataReader
+
+from src.main import get_path_from_arguments, get_reader, main
 
 
 @pytest.fixture()
@@ -24,3 +27,33 @@ def test_get_path_from_noncorrect_arguments(
     with pytest.raises(SystemExit) as e:
         get_path_from_arguments(noncorrect_arguments_string[0])
     assert e.type == SystemExit
+
+
+@pytest.mark.parametrize(
+    "path, reader_type",
+    [
+        ("data/data.json", JsonDataReader),
+        ("data/DATA.JSON", JsonDataReader),
+        ("data/data.txt", TextDataReader),
+    ],
+)
+def test_get_reader(path: str, reader_type) -> None:
+    assert isinstance(get_reader(path), reader_type)
+
+
+def test_get_reader_rejects_unknown_extension() -> None:
+    with pytest.raises(ValueError, match="Неподдерживаемый формат"):
+        get_reader("data/data.csv")
+
+
+def test_main_prints_rating_and_debtors(tmp_path, capsys) -> None:
+    path = tmp_path / "students.json"
+    path.write_text(
+        '{"Иванов": {"математика": 60, "химия": 80}}',
+        encoding="utf-8",
+    )
+    main(["-p", str(path)])
+    output = capsys.readouterr().out
+    assert "Иванов" in output
+    assert "Rating:" in output
+    assert "Debtors count:  1" in output
