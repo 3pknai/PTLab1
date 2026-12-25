@@ -6,7 +6,7 @@ from Types import DataType
 
 
 class JsonDataReader(DataReader):
-    """Читает успеваемость из JSON-объекта вида «студент - предметы»."""
+    """Читает успеваемость из JSON-объекта вида "студент - предметы"."""
 
     def read(self, path: str) -> DataType:
         with open(path, encoding="utf-8") as file:
