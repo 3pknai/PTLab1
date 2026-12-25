@@ -25,7 +25,7 @@ class JsonDataReader(DataReader):
             for subject, score in subjects.items():
                 if not isinstance(score, int) or isinstance(score, bool):
                     raise ValueError(
-                        f'Балл по предмету "{subject}" у' + \
+                        f'Балл по предмету "{subject}" у '
                         f'студента "{name}" должен быть целым числом'
                     )
                 pairs.append((subject, score))
